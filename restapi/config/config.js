@@ -1,7 +1,7 @@
 require('dotenv').config();
 
 module.exports = {
-  development:{
+  development: {
     url: process.env.DEV_DATABASE_URL,
     dialect: 'mysql',
   },
@@ -12,5 +12,10 @@ module.exports = {
   production: {
     url: process.env.DATABASE_URL,
     dialect: 'mysql',
+    dialectOptions: {
+      ssl: {
+        rejectUnauthorized: false
+      }
+    }
   },
 };
